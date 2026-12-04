@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ateliê Vanessa</title>
+<meta name="robots" content="noindex">
+<title>Vanessa Personalizados</title>
 <link rel="icon" href="assets/logo.jpg">
 <style>
-/* Layout: cabeçalho com logo e status de salvamento; abas por área; listas rolaveis (pickers) com busca e botao de adicionar no fim */
+/* Layout: barra fixa no topo (logo e nome; no desktop o menu fica logo abaixo, no celular vira botao de tres barras a direita); tela de login antes de tudo; pop-ups de confirmacao no canto */
 :root{
   --bg:#fbf5f7; --surface:#ffffff; --fg:#2b1f25; --muted:#76646d; --line:#ead9df;
   --accent:#c8325a; --accent-fg:#ffffff; --teal:#0f4c5c; --ok:#1f7a4d; --warn:#a85f00; --bad:#b3261e;
@@ -19,28 +20,56 @@
   --bg:#181216; --surface:#231a1f; --fg:#f4eaee; --muted:#b09fa8; --line:#3a2c33;
   --accent:#f0799b; --accent-fg:#2a0f18; --teal:#7cc4d4; --ok:#58c58f; --warn:#e6a64a; --bad:#ff8a80; color-scheme:dark}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.45}
 .wrap{max-width:900px;margin:0 auto;padding-block:16px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}
-.logo{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px;display:block;flex:none}
-.logo img{display:block;width:72px;height:72px;object-fit:contain}
-h1{font-size:1.35rem;margin:0;text-wrap:balance}
-.tag{color:var(--muted);font-size:.85rem}
-#status{font-size:.85rem;padding:4px 10px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:var(--surface)}
-#status.saving{color:var(--warn)} #status.ok{color:var(--ok)} #status.err{color:var(--bad);border-color:var(--bad)}
-nav{display:flex;gap:6px;margin-block:12px;flex-wrap:wrap}
-nav button{flex:1 1 auto}
+h1{font-size:1.15rem;margin:0;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--surface);padding:8px 14px;border-radius:8px}
 button:hover{border-color:var(--accent)}
-button.primary,nav button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button:disabled{opacity:.6;cursor:default}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
 button.danger{color:var(--bad)}
 button.small{padding:3px 9px;font-size:.85rem}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
 label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:4px;letter-spacing:.02em}
 p{margin:12px 0}
+
+/* topo */
+.topbar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.topin{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{background:#fff;border:1px solid var(--line);border-radius:12px;padding:2px;display:block;flex:none}
+.logo img{display:block;width:48px;height:48px;object-fit:contain}
+.userbox{display:none;align-items:center;gap:10px;font-size:.9rem;color:var(--muted)}
+#burger{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;flex:none}
+#burger svg{width:22px;height:22px;stroke:var(--fg)}
+nav#tabs{display:none;position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 8px 16px rgba(0,0,0,.12)}
+.topbar.open nav#tabs{display:block}
+.navin{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:2px;padding-block:8px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav#tabs button{text-align:left;border:0;border-radius:8px;padding:12px;background:transparent}
+nav#tabs button.on{background:var(--accent);color:var(--accent-fg)}
+.navuser{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;border-top:1px solid var(--line);margin-top:6px;color:var(--muted);font-size:.9rem}
+@media (min-width:720px){
+  #burger{display:none}
+  .userbox{display:flex}
+  .logo img{width:56px;height:56px}
+  h1{font-size:1.3rem}
+  nav#tabs{display:block;position:static;box-shadow:none;border-top:1px solid var(--line);border-bottom:0}
+  .navin{flex-direction:row;gap:4px;padding-block:6px}
+  nav#tabs button{text-align:center;padding:8px 16px}
+  .navuser{display:none}
+}
+
+/* login */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px))}
+.lcard{width:min(380px,100%);background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;text-align:center}
+.lcard .logo{display:inline-block;margin-bottom:8px}
+.lcard .logo img{width:120px;height:120px}
+.lcard form{text-align:left;margin-top:16px}
+.lcard button.primary{width:100%;padding:10px}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;min-width:0}
 .card.late{border-color:var(--bad)} .card.soon{border-color:var(--warn)}
@@ -68,11 +97,18 @@ td input{padding:4px 6px}
 tr.low td:first-child{color:var(--bad);font-weight:600}
 td.act{display:flex;gap:6px;flex-wrap:wrap}
 .empty{color:var(--muted);text-align:center;padding:24px}
+.tag{font-size:.75rem;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.tag.ok{color:var(--ok);border-color:var(--ok)} .tag.adm{color:var(--accent);border-color:var(--accent)}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);width:min(620px,calc(100vw - 24px));max-height:92vh;padding:16px;overflow-y:auto}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog h2{margin:0 0 4px;font-size:1.15rem}
 .err{color:var(--bad);font-size:.9rem;min-height:1.2em;margin-block:8px}
-/* picker: lista rolavel com busca, selecao e botao de adicionar no fim */
+/* pop-up de confirmacao (fica acima dos dialogos) */
+.toast{position:fixed;inset:auto;top:var(--ty,16px);right:16px;left:auto;margin:0;width:auto;max-width:min(360px,calc(100vw - 32px));padding:10px 14px;border-radius:10px;border:1px solid var(--ok);background:var(--surface);color:var(--fg);box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:.95rem;overflow:visible}
+.toast.err{border-color:var(--bad)}
+.toast::before{content:"✓ ";color:var(--ok);font-weight:700}
+.toast.err::before{content:"! ";color:var(--bad)}
+/* picker */
 .picker{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
 .picker .ps{border:0;border-bottom:1px solid var(--line);border-radius:0}
 .plist{max-height:190px;overflow-y:auto}
@@ -88,76 +124,156 @@ dialog h2{margin:0 0 4px;font-size:1.15rem}
 </style>
 </head>
 <body>
-<div class="wrap">
-<header>
-  <div class="brand">
-    <span class="logo"><img src="assets/logo.jpg" alt="Vanessa - O simples também encanta"></span>
-    <div><h1>Ateliê Vanessa</h1><span class="tag">Encomendas, estoque e equipe</span></div>
-  </div>
-  <span id="status" role="status" aria-live="polite">Carregando…</span>
-</header>
-<div id="alerts"></div>
-<nav id="tabs"></nav>
 
-<section id="v-orders">
-  <div class="row" style="margin-bottom:12px">
-    <button class="primary" data-new="order" type="button">+ Nova encomenda</button>
-    <label style="margin:0;display:flex;align-items:center;gap:6px"><input type="checkbox" id="show-done" style="width:auto"> mostrar concluídas</label>
+<div id="login" hidden>
+  <div class="lcard">
+    <span class="logo"><img src="assets/logo.jpg" alt="Vanessa - O simples também encanta"></span>
+    <h1>Vanessa Personalizados</h1>
+    <form id="login-form">
+      <p><label for="l-email">E-mail</label><input id="l-email" type="email" autocomplete="username" required></p>
+      <p><label for="l-pass">Senha</label><input id="l-pass" type="password" autocomplete="current-password" required></p>
+      <div class="err" id="l-err" role="alert"></div>
+      <button class="primary" id="l-btn" type="submit">Entrar</button>
+    </form>
   </div>
-  <div id="order-list"></div>
-</section>
-<section id="v-stock" hidden></section>
-<section id="v-customers" hidden></section>
-<section id="v-employees" hidden></section>
-<section id="v-steps" hidden></section>
+</div>
+
+<div id="app" hidden>
+  <div class="topbar" id="topbar">
+    <div class="topin">
+      <div class="brand">
+        <span class="logo"><img src="assets/logo.jpg" alt="Vanessa - O simples também encanta"></span>
+        <h1>Vanessa Personalizados</h1>
+      </div>
+      <div class="userbox"><span id="who"></span><button type="button" class="small" data-logout>Sair</button></div>
+      <button type="button" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="tabs">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <nav id="tabs" aria-label="Seções"></nav>
+  </div>
+
+  <div class="wrap">
+    <div id="alerts"></div>
+    <section id="v-orders">
+      <div class="row" style="margin-bottom:12px">
+        <button class="primary" data-new="order" type="button">+ Nova encomenda</button>
+        <label style="margin:0;display:flex;align-items:center;gap:6px"><input type="checkbox" id="show-done" style="width:auto"> mostrar concluídas</label>
+      </div>
+      <div id="order-list"></div>
+    </section>
+    <section id="v-stock" hidden></section>
+    <section id="v-customers" hidden></section>
+    <section id="v-employees" hidden></section>
+    <section id="v-steps" hidden></section>
+  </div>
 </div>
 
 <script>
-// ===== Supabase (chave publica; a seguranca vem das politicas RLS) =====
+// ===== Supabase (chave publica "anon"; o acesso aos dados exige sessao de login, validada no banco) =====
 const SUPABASE_URL = "https://zgckefretckdxjrofbgg.supabase.co";
-const SUPABASE_KEY = "sb_publishable_-YeHmF-BQtW-7kYh_igOoA_FiYAykUc";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpnY2tlZnJldGNrZHhqcm9mYmdnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzMjUxMjMsImV4cCI6MjExMTkwMTEyM30.0Toop9ceRrp-LZ-9gdJkTiLXhXNgGwQGHZ88wQYaBXo";
+const TOKEN_KEY = "vp_session";
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const brl = n => n == null ? "" : Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const fmtNum = n => Number(n).toLocaleString("pt-BR",{maximumFractionDigits:2});
 const nameSort = (a,b) => a.name.localeCompare(b.name,"pt-BR");
-const state = {customers:[],employees:[],categories:[],units:[],steps:[],items:[],orders:[]};
-const TABLE = {customers:"customers",employees:"employees",categories:"categories",units:"units",steps:"steps",items:"inventory_items"};
+const emptyState = () => ({customers:[],employees:[],categories:[],units:[],steps:[],items:[],orders:[]});
+const state = emptyState();
+const TABLE = {customers:"customers",employees:"employees",categories:"categories",units:"units",steps:"steps",items:"inventory_items",orders:"orders"};
+const NOUN = {customers:["Cliente",0],employees:["Funcionário",0],categories:["Categoria",1],units:["Unidade",1],steps:["Etapa",1],items:["Item",0],orders:["Encomenda",1]};
+const okMsg = (k,a) => NOUN[k][0] + " " + ({c:["cadastrado","cadastrada"],u:["atualizado","atualizada"],d:["excluído","excluída"]}[a][NOUN[k][1]]) + " com sucesso";
 const byId = (arr,id) => arr.find(x => x.id === id);
 const nm = (kind,id) => (byId(state[kind],id) || {}).name || "";
 
-// ===== Status e API =====
-let pending = 0, hideT;
-function setStatus(kind, text){
-  const el = $("status"); el.className = kind; el.textContent = text;
-  clearTimeout(hideT);
-  if(kind === "ok") hideT = setTimeout(() => { el.className=""; el.textContent="Tudo salvo"; }, 2500);
+// ===== Pop-up de aviso (fica acima dos dialogos) =====
+function toast(msg, kind){
+  const t = document.createElement("div");
+  t.className = "toast" + (kind === "err" ? " err" : "");
+  t.setAttribute("role", kind === "err" ? "alert" : "status");
+  t.textContent = msg;
+  t.setAttribute("popover", "manual");
+  t.style.setProperty("--ty", (16 + document.querySelectorAll(".toast").length * 56) + "px");
+  document.body.appendChild(t);
+  try{ t.showPopover(); }catch{}
+  setTimeout(() => t.remove(), kind === "err" ? 6000 : 3200);
 }
+
+// ===== Sessao =====
+let token = null, me = null, verifying = false;
+const getTok = () => { try{ return localStorage.getItem(TOKEN_KEY); }catch{ return null; } };
+const setTok = t => { try{ t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); }catch{} };
+const isSuper = () => !!me && me.role === "super";
+
+function parse(t){ try{ return JSON.parse(t); }catch{ return {message:t}; } }
 function friendly(t){
-  try{
-    const j = JSON.parse(t);
-    if(j.code === "23505") return "Já existe um registro com esse nome.";
-    if(j.code === "23503") return "Este registro está em uso e não pode ser excluído. Remova os vínculos antes.";
-    return j.message || t;
-  }catch{ return t; }
+  const j = parse(t);
+  if(j.code === "23505") return "Já existe um registro com esse nome ou e-mail.";
+  if(j.code === "23503") return "Este registro está em uso e não pode ser excluído. Remova os vínculos antes.";
+  if(j.code === "42501" && /row-level security|permission denied/i.test(j.message || "")) return "Sem permissão, ou a sessão expirou. Entre novamente se o problema continuar.";
+  return j.message || t;
 }
 async function api(path, opts = {}){
-  pending++; setStatus("saving","Salvando…");
-  try{
-    const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, {
-      ...opts,
-      headers: {apikey:SUPABASE_KEY, Authorization:"Bearer "+SUPABASE_KEY, "Content-Type":"application/json", Prefer:"return=representation", ...(opts.headers||{})}
-    });
-    if(!res.ok) throw new Error(friendly(await res.text()) || String(res.status));
-    const data = res.status === 204 ? null : await res.json();
-    pending--; if(!pending) setStatus("ok","Salvo ✓");
-    return data;
-  }catch(e){
-    pending--; setStatus("err","Erro: " + String(e.message).slice(0,140));
-    throw e;
+  const headers = {apikey:SUPABASE_KEY, Authorization:"Bearer " + SUPABASE_KEY, "Content-Type":"application/json", Prefer:"return=representation",
+    ...(token ? {"x-session-token":token} : {}), ...(opts.headers || {})};
+  const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, {...opts, headers});
+  if(!res.ok){
+    const t = await res.text();
+    if(parse(t).code === "42501") verifySession();
+    throw new Error(friendly(t) || String(res.status));
   }
+  return res.status === 204 ? null : await res.json();
 }
+const rpc = (fn, args) => api("rpc/" + fn, {method:"POST", body:JSON.stringify(args || {})});
+async function verifySession(){
+  if(!me || verifying) return;
+  verifying = true;
+  try{ if(!(await rpc("app_me"))) endSession("Sua sessão expirou. Entre novamente."); }catch{}
+  finally{ verifying = false; }
+}
+function showLogin(msg){
+  document.querySelectorAll("dialog").forEach(d => d.close());
+  $("app").hidden = true; $("login").hidden = false; $("l-err").textContent = msg || "";
+  $("l-email").focus();
+}
+function endSession(msg){
+  setTok(null); token = null; me = null; Object.assign(state, emptyState());
+  $("topbar").classList.remove("open");
+  showLogin(msg);
+}
+function enter(){
+  $("login").hidden = true; $("app").hidden = false;
+  $("who").textContent = me.name; current = "orders";
+  render(); load();
+}
+async function boot(){
+  token = getTok();
+  if(token){
+    try{ const u = await rpc("app_me"); if(u){ me = u; return enter(); } }catch{}
+    setTok(null); token = null;
+  }
+  showLogin();
+}
+$("login-form").addEventListener("submit", async ev => {
+  ev.preventDefault();
+  const btn = $("l-btn"); $("l-err").textContent = ""; btn.disabled = true; token = null;
+  try{
+    const r = await rpc("app_login", {p_email:$("l-email").value.trim(), p_password:$("l-pass").value});
+    if(!r || !r.ok){ $("l-err").textContent = (r && r.error) || "Não foi possível entrar."; return; }
+    token = r.token;
+    const u = await rpc("app_me");
+    if(!u){ token = null; $("l-err").textContent = "O servidor não aceitou a sessão neste navegador. Tente de novo ou avise o suporte."; return; }
+    setTok(token); me = u; $("l-pass").value = ""; enter();
+  }catch(e){ token = null; $("l-err").textContent = e.message; }
+  finally{ btn.disabled = false; }
+});
+async function logout(){
+  try{ await rpc("app_logout"); }catch{}
+  endSession();
+}
+
 const fail = (d,e) => { const el = d.querySelector(".err"); if(el) el.textContent = e.message; };
 
 // ===== Datas =====
@@ -176,8 +292,11 @@ async function load(){
     ]);
     orders.forEach(o => o.order_steps.sort((a,b) => a.position - b.position));
     Object.assign(state, {customers, employees, categories, units, steps, items, orders});
-    render(); setStatus("ok","Dados carregados");
-  }catch(e){ $("order-list").innerHTML = '<div class="empty">Não foi possível carregar. Verifique a conexão e recarregue a página.</div>'; }
+    render();
+  }catch(e){
+    toast("Não foi possível carregar os dados: " + e.message, "err");
+    $("order-list").innerHTML = '<div class="empty">Não foi possível carregar. Verifique a conexão e recarregue a página.</div>';
+  }
 }
 
 // ===== Dialogos dinamicos =====
@@ -202,6 +321,7 @@ function makePicker(o){
   el.innerHTML = '<input type="search" class="ps" placeholder="' + esc(o.ph || "Buscar…") + '" aria-label="Buscar"><div class="plist"></div>';
   const box = el.querySelector(".plist"), q = el.querySelector(".ps");
   const group = "p" + Math.random().toString(36).slice(2);
+  const can = (fn, x) => fn ? fn(x) : true;
   function draw(){
     const top = box.scrollTop, t = q.value.trim().toLowerCase();
     const rows = o.list().filter(x => !t || o.label(x).toLowerCase().includes(t));
@@ -211,8 +331,8 @@ function makePicker(o){
         '<input class="pc" type="' + (o.multi ? "checkbox" : "radio") + '" name="' + group + '"' + (on ? " checked" : "") + '>' +
         '<span class="pl">' + esc(o.label(x)) + (o.sub ? "<small>" + esc(o.sub(x)) + "</small>" : "") + '</span></label>' +
         (o.qty && on ? '<input class="pq" type="number" min="0.01" step="any" value="' + (o.qty.get(x.id) ?? 1) + '" aria-label="Quantidade">' : "") +
-        '<button type="button" class="small" data-a="e" aria-label="Editar">✎</button>' +
-        '<button type="button" class="small danger" data-a="d" aria-label="Excluir">×</button></div>';
+        (can(o.canEdit, x) ? '<button type="button" class="small" data-a="e" aria-label="Editar">✎</button>' : "") +
+        (can(o.canDel, x) ? '<button type="button" class="small danger" data-a="d" aria-label="Excluir">×</button>' : "") + '</div>';
     }).join("") || '<div class="pempty">Nada encontrado.</div>') +
       '<button type="button" class="padd" data-a="a">+ ' + esc(o.addLabel) + '</button>';
     box.scrollTop = top;
@@ -243,10 +363,14 @@ function makePicker(o){
   return {el, draw};
 }
 
+// ===== Permissoes de funcionarios (o banco aplica as mesmas regras) =====
+const canEditEmp = e => isSuper() || (e.role !== "super" && (!e.has_access || e.id === (me && me.id)));
+const canDelEmp = e => isSuper() && e.role !== "super";
+
 // ===== CRUD generico: clientes, funcionarios, categorias, unidades, etapas =====
 const ENT = {
   customers:{add:"Novo cliente", edit:"Editar cliente", fields:[["name","Nome",true],["phone","Telefone (WhatsApp)",false]]},
-  employees:{add:"Novo funcionário", edit:"Editar funcionário", fields:[["name","Nome",true],["phone","Telefone",false]]},
+  employees:{add:"Novo funcionário", edit:"Editar funcionário", fields:[["name","Nome",true],["phone","Telefone",false],["email","E-mail",true,"email"]]},
   categories:{add:"Nova categoria", edit:"Editar categoria", fields:[["name","Nome",true]]},
   units:{add:"Nova unidade", edit:"Editar unidade", fields:[["name","Nome",true]]},
   steps:{add:"Nova etapa", edit:"Editar etapa", fields:[["name","Nome da etapa",true]], employee:true}
@@ -255,14 +379,19 @@ function sortState(){
   ["customers","employees","categories","units","items"].forEach(k => state[k].sort(nameSort));
 }
 function openEntity(kind, obj, done){
-  const E = ENT[kind];
+  const E = ENT[kind], isEmp = kind === "employees", wasNew = !obj;
+  let cur = obj;
   const empSel = new Set(obj && obj.employee_id ? [obj.employee_id] : []);
   const d = dlg('<form><h2>' + (obj ? E.edit : E.add) + '</h2>' +
-    E.fields.map(([k,l,req]) => '<p><label for="f-' + k + '">' + l + '</label><input id="f-' + k + '" value="' + esc(obj ? obj[k] : "") + '"' + (req ? " required" : "") + '></p>').join("") +
+    E.fields.map(([k,l,req,type]) => '<p><label for="f-' + k + '">' + l + '</label><input id="f-' + k + '" type="' + (type || "text") + '" value="' + esc(obj ? obj[k] : "") + '"' + (req ? " required" : "") + '></p>').join("") +
+    (isEmp ? (isSuper()
+      ? '<p><label for="f-password">Senha de acesso</label><input id="f-password" type="password" autocomplete="new-password" minlength="8" placeholder="' + (obj && obj.has_access ? "Deixe em branco para manter a atual" : "Mínimo de 8 caracteres") + '"></p>'
+      : '<p class="meta">A senha de acesso é criada pelo administrador. Sem senha, o funcionário não consegue entrar no sistema.</p>') : "") +
     (E.employee ? '<label>Funcionário responsável</label><div id="emp-mount"></div>' : "") +
     '<div class="err" role="alert"></div><div class="row"><button class="primary" type="submit">Salvar</button><button type="button" data-cancel>Cancelar</button></div></form>');
   if(E.employee){
     const p = makePicker({list:() => state.employees, sel:empSel, clearable:true, label:x => x.name, sub:x => x.phone || "", addLabel:"Novo funcionário", ph:"Buscar funcionário…",
+      canEdit:canEditEmp, canDel:canDelEmp,
       add:() => openEntity("employees", null, r => { empSel.clear(); empSel.add(r.id); p.draw(); }),
       edit:x => openEntity("employees", x, () => p.draw()),
       del:x => deleteEntity("employees", x), fail:m => fail(d, {message:m})});
@@ -271,30 +400,56 @@ function openEntity(kind, obj, done){
   d.querySelector("form").addEventListener("submit", async ev => {
     ev.preventDefault();
     const body = {};
-    E.fields.forEach(([k]) => { body[k] = d.querySelector("#f-" + k).value.trim() || null; });
+    E.fields.forEach(([k,,,type]) => { let v = d.querySelector("#f-" + k).value.trim(); if(type === "email") v = v.toLowerCase(); body[k] = v || null; });
     if(E.employee) body.employee_id = [...empSel][0] || null;
+    const pwEl = d.querySelector("#f-password"), pw = pwEl ? pwEl.value : "";
+    if(pw && pw.length < 8) return fail(d, {message:"A senha precisa ter pelo menos 8 caracteres."});
     try{
-      const r = obj ? await api(TABLE[kind] + "?id=eq." + obj.id, {method:"PATCH", body:JSON.stringify(body)})
+      const r = cur ? await api(TABLE[kind] + "?id=eq." + cur.id, {method:"PATCH", body:JSON.stringify(body)})
                     : await api(TABLE[kind], {method:"POST", body:JSON.stringify(body)});
+      if(!r.length) throw new Error("Sem permissão para alterar este registro.");
       const rec = r[0];
-      if(obj) Object.assign(obj, rec); else state[kind].push(rec);
-      sortState(); d.close(); render(); done && done(rec);
+      if(cur) Object.assign(cur, rec); else { state[kind].push(rec); cur = rec; }
+      sortState(); render();
+      if(pw){
+        await rpc("set_employee_password", {p_employee_id:rec.id, p_password:pw});
+        cur.has_access = true; rec.has_access = true; render();
+      }
+      d.close(); toast(okMsg(kind, wasNew ? "c" : "u")); done && done(cur);
     }catch(e){ fail(d, e); }
   });
   d.querySelector("input").focus();
   return d;
 }
 async function deleteEntity(kind, obj){
-  await api(TABLE[kind] + "?id=eq." + obj.id, {method:"DELETE"});
+  const r = await api(TABLE[kind] + "?id=eq." + obj.id, {method:"DELETE"});
+  if(!r || !r.length) throw new Error("Sem permissão para excluir este registro.");
   state[kind] = state[kind].filter(x => x.id !== obj.id);
   if(kind === "steps") state.orders.forEach(o => o.order_steps = o.order_steps.filter(s => s.step_id !== obj.id));
   if(kind === "employees") state.steps.forEach(s => { if(s.employee_id === obj.id) s.employee_id = null; });
   if(kind === "items") state.orders.forEach(o => o.order_items = o.order_items.filter(i => i.item_id !== obj.id));
-  render();
+  render(); toast(okMsg(kind, "d"));
+}
+
+// ===== Senha (somente administrador) =====
+function openPassword(emp){
+  const d = dlg('<form><h2>' + (emp.has_access ? "Trocar senha" : "Criar senha") + '</h2>' +
+    '<p class="meta">' + esc(emp.name) + ' · ' + esc(emp.email || "sem e-mail") + '</p>' +
+    '<p><label for="f-pw">Nova senha (mínimo de 8 caracteres)</label><input id="f-pw" type="password" minlength="8" required autocomplete="new-password"></p>' +
+    '<div class="err" role="alert"></div><div class="row"><button class="primary" type="submit">Salvar senha</button><button type="button" data-cancel>Cancelar</button></div></form>');
+  d.querySelector("form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    try{
+      await rpc("set_employee_password", {p_employee_id:emp.id, p_password:d.querySelector("#f-pw").value});
+      emp.has_access = true; d.close(); render(); toast("Senha definida com sucesso");
+    }catch(e){ fail(d, e); }
+  });
+  d.querySelector("#f-pw").focus();
 }
 
 // ===== Estoque: dialogo de item =====
 function openItem(it, done){
+  const wasNew = !it;
   const catSel = new Set(it ? [it.category_id] : []), unitSel = new Set(it ? [it.unit_id] : []);
   const d = dlg('<form><h2>' + (it ? "Editar item" : "Novo item de estoque") + '</h2>' +
     '<p><label for="i-name">Nome</label><input id="i-name" required value="' + esc(it ? it.name : "") + '"></p>' +
@@ -320,8 +475,9 @@ function openItem(it, done){
     try{
       const r = it ? await api("inventory_items?id=eq." + it.id, {method:"PATCH", body:JSON.stringify(body)})
                    : await api("inventory_items", {method:"POST", body:JSON.stringify(body)});
-      if(it) Object.assign(it, r[0]); else state.items.push(r[0]);
-      sortState(); d.close(); render(); done && done(r[0]);
+      if(!r.length) throw new Error("Sem permissão para alterar este registro.");
+      if(it) Object.assign(it, r[0]); else { state.items.push(r[0]); it = r[0]; }
+      sortState(); d.close(); render(); toast(okMsg("items", wasNew ? "c" : "u")); done && done(r[0]);
     }catch(e){ fail(d, e); }
   });
   d.querySelector("#i-name").focus();
@@ -329,7 +485,7 @@ function openItem(it, done){
 
 // ===== Encomenda: dialogo =====
 function openOrder(o){
-  let editing = o;
+  let editing = o; const wasNew = !o;
   const stepSel = new Set(o ? o.order_steps.map(s => s.step_id) : []);
   const custSel = new Set(o && o.customer_id ? [o.customer_id] : []);
   const itemSel = new Set(o ? o.order_items.map(i => i.item_id) : []);
@@ -372,7 +528,7 @@ function openOrder(o){
     };
     try{
       let rec;
-      if(editing){ const r = await api("orders?id=eq." + editing.id, {method:"PATCH", body:JSON.stringify(body)}); rec = Object.assign(editing, r[0]); }
+      if(editing){ const r = await api("orders?id=eq." + editing.id, {method:"PATCH", body:JSON.stringify(body)}); if(!r.length) throw new Error("Sem permissão para alterar este registro."); rec = Object.assign(editing, r[0]); }
       else { const r = await api("orders", {method:"POST", body:JSON.stringify(body)}); rec = r[0]; rec.order_steps = []; rec.order_items = []; state.orders.push(rec); editing = rec; }
       // etapas: remove as desmarcadas, adiciona as novas, preserva o que ja foi concluido
       const keep = rec.order_steps.filter(s => stepSel.has(s.step_id)), rem = rec.order_steps.filter(s => !stepSel.has(s.step_id));
@@ -386,7 +542,7 @@ function openOrder(o){
       const its = [...itemSel].map(id => ({order_id:rec.id, item_id:id, quantity:qty.get(id) > 0 ? qty.get(id) : 1}));
       rec.order_items = its.length ? await api("order_items", {method:"POST", body:JSON.stringify(its)}) : [];
       state.orders.sort((a,b) => a.delivery_date.localeCompare(b.delivery_date));
-      d.close(); render();
+      d.close(); render(); toast(okMsg("orders", wasNew ? "c" : "u"));
     }catch(e){ fail(d, e); }
   });
   d.querySelector("#o-theme").focus();
@@ -396,10 +552,13 @@ function openOrder(o){
 const TABS = [["orders","Encomendas"],["stock","Estoque"],["customers","Clientes"],["employees","Funcionários"],["steps","Etapas"]];
 let current = "orders";
 function renderTabs(){
-  $("tabs").innerHTML = TABS.map(([k,l]) => '<button type="button" data-tab="' + k + '" class="' + (k === current ? "on" : "") + '">' + l + '</button>').join("");
+  $("tabs").innerHTML = '<div class="navin">' +
+    TABS.map(([k,l]) => '<button type="button" data-tab="' + k + '" class="' + (k === current ? "on" : "") + '">' + l + '</button>').join("") +
+    '<div class="navuser"><span>' + esc(me ? me.name : "") + '</span><button type="button" class="small" data-logout>Sair</button></div></div>';
   TABS.forEach(([k]) => { $("v-" + k).hidden = k !== current; });
 }
 function render(){
+  if(!me) return;
   renderTabs(); renderAlerts(); renderOrders(); renderStock();
   renderEntityTab("customers"); renderEntityTab("employees"); renderEntityTab("steps");
 }
@@ -464,19 +623,23 @@ function renderStock(){
     (rows || '<tr><td colspan="6" class="empty">Nenhum item. Toque em "+ Novo item".</td></tr>') + '</tbody></table></div>';
 }
 
+const accessTag = e => e.role === "super" ? '<span class="tag adm">Administrador</span>' : e.has_access ? '<span class="tag ok">Liberado</span>' : '<span class="tag">Sem senha</span>';
 const TABCFG = {
   customers:{btn:"+ Novo cliente", cols:["Nome","Telefone","Encomendas"],
     row:c => [esc(c.name), esc(c.phone || "—"), state.orders.filter(o => o.customer_id === c.id).length]},
-  employees:{btn:"+ Novo funcionário", cols:["Nome","Telefone","Etapas sob responsabilidade"],
-    row:e => [esc(e.name), esc(e.phone || "—"), state.steps.filter(s => s.employee_id === e.id).length]},
+  employees:{btn:"+ Novo funcionário", cols:["Nome","Telefone","E-mail","Acesso","Etapas"],
+    row:e => [esc(e.name), esc(e.phone || "—"), esc(e.email || "—"), accessTag(e), state.steps.filter(s => s.employee_id === e.id).length],
+    canEdit:canEditEmp, canDelete:canDelEmp,
+    extra:e => isSuper() ? '<button class="small" data-pwd="' + e.id + '" type="button">' + (e.has_access ? "Trocar senha" : "Criar senha") + '</button>' : ""},
   steps:{btn:"+ Nova etapa", cols:["Etapa","Responsável","Em encomendas"],
     row:s => [esc(s.name), esc(nm("employees", s.employee_id) || "—"), state.orders.filter(o => o.order_steps.some(x => x.step_id === s.id)).length]}
 };
 function renderEntityTab(kind){
   const C = TABCFG[kind];
   const rows = state[kind].map(x => '<tr>' + C.row(x).map(v => '<td>' + v + '</td>').join("") +
-    '<td class="act"><button class="small" data-ekind="' + kind + '" data-id="' + x.id + '" type="button">Editar</button>' +
-    '<button class="small danger" data-dkind="' + kind + '" data-id="' + x.id + '" type="button">Excluir</button></td></tr>').join("");
+    '<td class="act">' + (C.canEdit && !C.canEdit(x) ? "" : '<button class="small" data-ekind="' + kind + '" data-id="' + x.id + '" type="button">Editar</button>') +
+    (C.extra ? C.extra(x) : "") +
+    (C.canDelete && !C.canDelete(x) ? "" : '<button class="small danger" data-dkind="' + kind + '" data-id="' + x.id + '" type="button">Excluir</button>') + '</td></tr>').join("");
   $("v-" + kind).innerHTML = '<div class="row" style="margin-bottom:12px"><button class="primary" data-new="' + kind + '" type="button">' + C.btn + '</button></div>' +
     '<div class="card tablebox"><table><thead><tr>' + C.cols.map(c => '<th>' + c + '</th>').join("") + '<th></th></tr></thead><tbody>' +
     (rows || '<tr><td colspan="' + (C.cols.length + 1) + '" class="empty">Nada cadastrado ainda.</td></tr>') + '</tbody></table></div>';
@@ -484,40 +647,53 @@ function renderEntityTab(kind){
 
 // ===== Eventos =====
 const findOrder = id => byId(state.orders, id);
-document.querySelector(".wrap").addEventListener("click", async e => {
-  const b = e.target.closest("button"); if(!b) return;
+const setMenu = open => { $("topbar").classList.toggle("open", open); $("burger").setAttribute("aria-expanded", String(open)); };
+$("burger").addEventListener("click", () => setMenu(!$("topbar").classList.contains("open")));
+document.addEventListener("click", e => {
+  if(!e.target.closest("#topbar")) setMenu(false);
+  if(e.target.closest("[data-logout]")){ setMenu(false); logout(); return; }
+  const tab = e.target.closest("[data-tab]");
+  if(tab){ current = tab.dataset.tab; setMenu(false); render(); window.scrollTo(0, 0); }
+});
+$("app").addEventListener("click", async e => {
+  const b = e.target.closest("button"); if(!b || b.closest("#topbar")) return;
   const d = b.dataset;
   try{
-    if(d.tab){ current = d.tab; render(); }
-    else if(d.new === "order") openOrder(null);
+    if(d.new === "order") openOrder(null);
     else if(d.new === "item") openItem(null);
     else if(d.new) openEntity(d.new, null);
     else if(d.ekind) openEntity(d.ekind, byId(state[d.ekind], d.id));
+    else if(d.pwd) openPassword(byId(state.employees, d.pwd));
     else if(d.dkind) await confirmBtn(b, () => deleteEntity(d.dkind, byId(state[d.dkind], d.id)));
     else if(d.iedit) openItem(byId(state.items, d.iedit));
     else if(d.idel) await confirmBtn(b, () => deleteEntity("items", byId(state.items, d.idel)));
-    else if(d.toggle){ const o = findOrder(d.toggle); const r = await api("orders?id=eq." + o.id, {method:"PATCH", body:JSON.stringify({done:!o.done})}); o.done = r[0].done; render(); }
+    else if(d.toggle){ const o = findOrder(d.toggle); const r = await api("orders?id=eq." + o.id, {method:"PATCH", body:JSON.stringify({done:!o.done})}); if(!r.length) throw new Error("Sem permissão para alterar este registro."); o.done = r[0].done; render(); }
     else if(d.edit) openOrder(findOrder(d.edit));
-    else if(d.del) await confirmBtn(b, async () => { await api("orders?id=eq." + d.del, {method:"DELETE"}); state.orders = state.orders.filter(o => o.id !== d.del); render(); });
-  }catch{}
+    else if(d.del) await confirmBtn(b, async () => {
+      const r = await api("orders?id=eq." + d.del, {method:"DELETE"});
+      if(!r || !r.length) throw new Error("Sem permissão para excluir este registro.");
+      state.orders = state.orders.filter(o => o.id !== d.del); render(); toast(okMsg("orders", "d"));
+    });
+  }catch(err){ toast(err.message, "err"); }
 });
-document.querySelector(".wrap").addEventListener("change", async e => {
+$("app").addEventListener("change", async e => {
   const t = e.target;
   if(t.dataset.step){
     const o = state.orders.find(o => o.order_steps.some(s => s.id === t.dataset.step)); const s = o.order_steps.find(s => s.id === t.dataset.step);
     const prev = s.done; s.done = t.checked; render();
-    try{ await api("order_steps?id=eq." + s.id, {method:"PATCH", body:JSON.stringify({done:s.done})}); }catch{ s.done = prev; render(); }
+    try{ const r = await api("order_steps?id=eq." + s.id, {method:"PATCH", body:JSON.stringify({done:s.done})}); if(!r.length) throw new Error("Sem permissão para alterar esta etapa."); }
+    catch(err){ s.done = prev; render(); toast(err.message, "err"); }
   }else if(t.dataset.qty){
     const it = byId(state.items, t.dataset.qty); const prev = it.quantity; const v = Number(t.value);
     if(!(v >= 0)){ t.value = prev; return; }
     it.quantity = v;
-    try{ await api("inventory_items?id=eq." + it.id, {method:"PATCH", body:JSON.stringify({quantity:v})}); }catch{ it.quantity = prev; }
+    try{ const r = await api("inventory_items?id=eq." + it.id, {method:"PATCH", body:JSON.stringify({quantity:v})}); if(!r.length) throw new Error("Sem permissão para alterar este item."); }
+    catch(err){ it.quantity = prev; toast(err.message, "err"); }
     render();
   }else if(t.id === "show-done") renderOrders();
 });
 
-renderTabs();
-load();
+boot();
 </script>
 </body>
 </html>
